@@ -17,3 +17,4 @@ jobs:
       - run: python -m pip install playwright==1.55.0
       - run: python -m playwright install --with-deps chromium
       - run: python tests/agency-preview.py
+      - run: node tests/bridge.test.cjs
