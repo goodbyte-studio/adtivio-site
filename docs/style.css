@@ -4,3 +4,5 @@
 #brief-fields{border:0;padding:0;margin:20px 0;min-width:0}#step-label{font-weight:700;font-size:18px}.brief-actions{display:flex;gap:12px;flex-wrap:wrap}.brief-actions button{border:0;cursor:pointer;font:inherit}#brief-preview [hidden]{display:none!important}#brief-preview input[type=checkbox]{width:auto;accent-color:var(--dark)}#brief-preview label span{display:flex;align-items:flex-start;gap:8px}#brief-preview .brief-actions button:focus-visible,#brief-preview :is(input,select,textarea):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
 #estimate-fields{min-width:0;border:0;margin:24px 0 12px;padding:0}#estimate-fields legend{font-weight:700;font-size:18px}#estimate-form button{border:0;cursor:pointer;font:inherit}#estimate-form :is(input,select,button):focus-visible{outline:3px solid var(--focus);outline-offset:2px}#estimate-form [aria-invalid=true]{border-color:#bb653d}.estimate-result{font-size:18px;font-weight:650;color:var(--text);margin-top:14px;overflow-wrap:anywhere}
+
+.ecosystem-grid{margin-top:24px}.partnership-terms{margin-top:20px}.section a:not(.btn){text-decoration:underline;text-underline-offset:3px}
