@@ -76,6 +76,14 @@ with sync_playwright() as p:
         assert 'outside the supported range' in page.locator('#estimate-result').inner_text()
         assert page.evaluate("localStorage.length === 0 && sessionStorage.length === 0")
         assert page.url == base+'#brief'
+        page.locator("#focus a[href='#ecosystem']").click()
+        assert page.url == base+'#ecosystem'
+        assert page.locator('#ecosystem .card').count()==3
+        terms=page.locator('.partnership-terms').inner_text()
+        assert 'agreed in writing' in terms and 'No fixed fee or percentage' in terms
+        page.locator("#ecosystem a[href='#brief']").click()
+        assert page.url == base+'#brief'
+        assert 'Nothing was saved or sent' in page.locator('#brief-status').inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         assert not errors, errors
         assert not external, external
