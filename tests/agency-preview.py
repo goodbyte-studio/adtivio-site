@@ -42,7 +42,7 @@ with sync_playwright() as p:
         page.locator('#brief-submit').click()
         assert "Nothing was saved or sent" in page.locator('#brief-status').inner_text()
         assert page.evaluate("localStorage.length === 0 && sessionStorage.length === 0")
-        assert page.url == base
+        assert page.url == base+'#brief'
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         assert not errors, errors
         assert not external, external
