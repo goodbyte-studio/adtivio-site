@@ -14,9 +14,10 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
     for width in (320,390,768,1440):
         page = browser.new_page(viewport={"width":width,"height":900})
-        errors, external = [], []
+        errors, external, writes = [], [], []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("request", lambda r: external.append(r.url) if not r.url.startswith(base) else None)
+        page.on("request", lambda r: writes.append(r.method) if r.method not in ("GET", "HEAD") else None)
         page.goto(base)
         assert "See your website before you buy it" in page.locator("h1").inner_text()
         assert page.locator("h1").count() == 1
@@ -78,6 +79,7 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         assert not errors, errors
         assert not external, external
+        assert not writes, writes
         page.close()
     browser.close()
 server.shutdown()
