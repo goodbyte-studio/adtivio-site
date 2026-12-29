@@ -2,6 +2,7 @@ name: Public landing checks
 on:
   push:
     branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -16,6 +17,8 @@ jobs:
       - run: pip install playwright==1.52.0
       - run: python -m playwright install --with-deps chromium
       - run: python tests/smoke.py
+      - run: python tests/agency-preview.py
+      - run: node tests/bridge.test.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
