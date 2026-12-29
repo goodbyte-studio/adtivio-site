@@ -1,7 +1,9 @@
-# Adtivio public companion
+# Adtivio agency website
 
-Standalone public concept marketing page. No private application code, client/contact data, account features, external forms, story assets or media are present. GitHub Pages serves main /docs.
+[View the public concept website](https://goodbyte-studio.github.io/adtivio-site/).
 
-Planned public URL: https://goodbyte-studio.github.io/adtivio-site/
+The site contains 18 pages covering original website design concepts, ecommerce, paid media planning, programmatic services, packages, a campaign calculator, a mockup brief and three Journal guides. The working brand can be replaced before the final domain launches.
 
-The project-level robots.txt is informational; crawler directives apply at the domain root, which this repository does not control. The page includes exact canonical, title, description, favicon, social image and a one-page sitemap.
+This is a concept preview, not an operating enquiry service. Pricing and media estimates are illustrative; the custom brief is in no-send mode. No client records, working contact endpoint, private sheet identifiers or account secrets are published. The advertising guides link to primary sources and do not claim a platform partnership or campaign results.
+
+GitHub Pages serves main's `docs/` directory. The project-level robots.txt is informational; crawl rules apply at the domain root. Pages have individual canonicals, descriptions, structured metadata and an XML sitemap. Rebase these URLs when the owner chooses the production domain.
