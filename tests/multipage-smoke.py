@@ -37,7 +37,9 @@ try:
     assert page.locator('nav[aria-label="Main navigation"] a').evaluate_all('xs=>xs.every(x=>x.getBoundingClientRect().height>=44)')
    assert page.locator('.concept-site svg').count()>=3
    page.locator('nav[aria-label="Main navigation"] a[href="services.html"]').focus()
+   assert page.locator('nav[aria-label="Main navigation"] a[href="services.html"]').evaluate('el=>el===document.activeElement')
    page.keyboard.press('Enter')
+   page.wait_for_url('**/services.html')
    assert page.url.endswith('services.html')
    page.locator('#services a[href="ecommerce.html"]').click()
    assert page.url.endswith('ecommerce.html')
