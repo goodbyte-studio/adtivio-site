@@ -1,0 +1,1 @@
+(() => {const input=document.getElementById('market-currency');const sections=[...document.querySelectorAll('[data-market]')];const show=()=>sections.forEach(el=>{el.hidden=el.dataset.market!==input.value;});input.addEventListener('change',show);show();})();
