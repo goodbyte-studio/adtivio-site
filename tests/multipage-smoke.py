@@ -9,7 +9,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}/"
-pages=["index.html","services.html","web-design.html","ecommerce.html","paid-media.html","programmatic.html","calculator.html","mockup.html","work.html","process.html","pricing.html","about.html","contact.html","privacy.html","journal.html","journal-website-brief.html","journal-cpm-planning.html"]
+pages=["index.html","services.html","web-design.html","ecommerce.html","paid-media.html","programmatic.html","calculator.html","mockup.html","work.html","process.html","pricing.html","about.html","contact.html","privacy.html","journal.html","journal-website-brief.html","journal-cpm-planning.html","journal-chatgpt-ads-india.html"]
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch()
@@ -55,6 +55,16 @@ try:
    page.locator('nav[aria-label="Main navigation"] a[href="journal.html"]').click()
    page.locator('#articles a[href="journal-website-brief.html"]').click()
    assert page.url.endswith('journal-website-brief.html')
+   page.goto(base+'paid-media.html')
+   assert 'Estimate impressions' in page.locator('a[href="calculator.html"]').first.inner_text()
+   page.locator('a[href="journal-chatgpt-ads-india.html"]').click()
+   assert page.url.endswith('journal-chatgpt-ads-india.html')
+   assert '40,000 estimated impressions' in page.locator('#article').inner_text()
+   assert 'hypothetical input' in page.locator('#article').inner_text()
+   assert page.locator('#article a[href^="https://help.openai.com/"]').count()==4
+   assert 'No campaign was run' in page.locator('#article').inner_text()
+   page.locator('nav[aria-label="Main navigation"] a[href="journal.html"]').click()
+   assert page.locator('#articles a[href="journal-chatgpt-ads-india.html"]').count()==1
    page.locator('nav[aria-label="Main navigation"] a[href="mockup.html"]').click()
    assert page.locator('#brief-status').inner_text().startswith('Preview only')
    page.locator('#brief-next').click()
@@ -111,7 +121,7 @@ try:
    assert page.locator('#brief a[href="mockup.html"]').is_visible()
    assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
    assert not errors and not external and not writes,(errors,external,writes)
-   print('PASS all 17 pages, links and controls',width)
+   print('PASS all 18 pages, links and controls',width)
    page.close()
   browser.close()
 finally: server.shutdown()
