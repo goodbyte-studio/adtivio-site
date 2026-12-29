@@ -27,7 +27,7 @@ try:
     expected='https://goodbyte-studio.github.io/adtivio-site/'+('' if file=='index.html' else file)
     assert canonical==expected,(file,canonical)
     assert json.loads(page.locator('script[type="application/ld+json"]').inner_text())['url']==expected
-    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"),(file,width)
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"),(file,width,page.evaluate("[...document.querySelectorAll(\'body *\')].filter(e=>e.getBoundingClientRect().right>innerWidth+.5).slice(0,10).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right])"))
     for href in page.locator("a[href]").evaluate_all("xs=>xs.map(x=>x.getAttribute('href'))"):
      if href.startswith(('https://','http://')): continue
      path=urllib.parse.urlsplit(urllib.parse.urljoin(base+file,href)).path.lstrip('/')
